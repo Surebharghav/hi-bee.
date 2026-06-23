@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Hi Bee — Guided Learning Engine
+# requirements.txt
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Core automation ──────────────────────────────────────────────────────────
+pyautogui>=0.9.54          # resolution-independent mouse/keyboard control
+pygetwindow>=0.0.9         # window detection & activation
+
+# ── Tier 1 — UI Automation (Windows UI Accessibility tree) ──────────────────
+pywinauto>=0.6.8           # Windows accessibility tree inspector
+
+# ── Tier 2 — Computer Vision template matching ──────────────────────────────
+opencv-python>=4.9.0       # screen template matching (cv2)
+Pillow>=10.0.0             # screenshot capture (PIL.ImageGrab)
+numpy>=1.26.0              # array operations required by cv2
+
+# ── Tier 3 — Optical Character Recognition ───────────────────────────────────
+pytesseract>=0.3.10        # Python wrapper for Tesseract OCR engine
+# NOTE: Tesseract binary must be installed separately:
+#   Windows: https://github.com/UB-Mannheim/tesseract/wiki
+#   Set TESSDATA_PREFIX env var if Tesseract is not on PATH
+
+# ── Standard library (no install needed) ─────────────────────────────────────
+# json, subprocess, time, logging, pathlib, dataclasses — all built-in

@@ -1,0 +1,146 @@
+/*
+ * HighlightOverlay.css
+ * Styles for the animated screenshot + UI element highlight overlay.
+ */
+
+/* ── Root container ────────────────────────────────────────────────────────── */
+.hlo-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d1117;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Screenshot ────────────────────────────────────────────────────────────── */
+.hlo-screenshot {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+
+/* ── SVG overlay ───────────────────────────────────────────────────────────── */
+.hlo-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Dim mask rectangles */
+.hlo-dim {
+  fill: rgba(0, 0, 0, 0.55);
+  transition: all 0.3s ease;
+}
+
+/* Highlight border */
+.hlo-border {
+  fill: none;
+  stroke: #f59e0b; /* amber */
+  stroke-width: 0.6;
+  stroke-dasharray: 3 1.5;
+  animation: hlo-dash 1.2s linear infinite;
+  filter: drop-shadow(0 0 1px rgba(245, 158, 11, 0.8));
+}
+
+@keyframes hlo-dash {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+
+/* Corner accents */
+.hlo-corner {
+  stroke: #f59e0b;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 0.5px rgba(245, 158, 11, 1));
+}
+
+/* Pulsing ring behind highlighted area */
+.hlo-pulse-ring {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 0.3;
+  opacity: 0;
+  animation: hlo-pulse 2s ease-out infinite;
+}
+
+@keyframes hlo-pulse {
+  0%   { opacity: 0.7; stroke-width: 0.3; }
+  60%  { opacity: 0;   stroke-width: 1.5; }
+  100% { opacity: 0;   stroke-width: 2;   }
+}
+
+/* Step number badge */
+.hlo-badge-bg {
+  fill: #f59e0b;
+}
+
+.hlo-badge-text {
+  fill: #000;
+  font-size: 3px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ── HTML label callout ─────────────────────────────────────────────────────── */
+.hlo-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(245, 158, 11, 0.95);
+  color: #000;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  padding: 4px 10px 4px 6px;
+  border-radius: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 12px rgba(245, 158, 11, 0.5);
+  animation: hlo-label-in 0.3s ease both;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes hlo-label-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hlo-label-icon {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.hlo-label-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── No screenshot placeholder ──────────────────────────────────────────────── */
+.hlo-no-screenshot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+}
+
+.hlo-no-screenshot-icon {
+  font-size: 40px;
+  opacity: 0.4;
+}

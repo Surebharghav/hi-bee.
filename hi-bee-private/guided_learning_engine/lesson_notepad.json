@@ -1,0 +1,38 @@
+{
+  "app_executable": "notepad.exe",
+  "window_title": "Notepad",
+  "steps": [
+    {
+      "instruction": "Notepad is now open! This is the main text editor area. Click inside it to make sure it is focused and ready for input.",
+      "target_element": "Text Editor",
+      "action": "click",
+      "action_value": "",
+      "template_path": null,
+      "ocr_lang": "eng"
+    },
+    {
+      "instruction": "Now we will type a message. Watch the keyboard — the engine will type 'Hello World' automatically into the text editor.",
+      "target_element": "Text Editor",
+      "action": "type",
+      "action_value": "Hello World — typed by Hi Bee Guided Learning Engine!",
+      "template_path": null,
+      "ocr_lang": "eng"
+    },
+    {
+      "instruction": "Great! Now let's save the file. We will open the 'File' menu first.",
+      "target_element": "File",
+      "action": "click",
+      "action_value": "",
+      "template_path": null,
+      "ocr_lang": "eng"
+    },
+    {
+      "instruction": "The File menu is open. Now click on 'Save As...' to choose where to save the file.",
+      "target_element": "Save As",
+      "action": "click",
+      "action_value": "",
+      "template_path": null,
+      "ocr_lang": "eng"
+    }
+  ]
+}
